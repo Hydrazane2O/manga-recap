@@ -1,0 +1,34 @@
+syntax = "proto2";
+
+// Minimal, tolerant subset of the Tachiyomi / Mihon backup schema.
+// Only fields we need are declared. Forks (Komikku, Yokai, SY, ...) keep these
+// field numbers; any extra fork-specific fields are skipped by the decoder.
+
+message BackupManga {
+  optional int64 source = 1;
+  optional string url = 2;
+  optional string title = 3;
+  repeated string genre = 7;
+  optional string thumbnailUrl = 9;
+  repeated BackupChapter chapters = 16;
+  repeated BackupHistory history = 104;
+}
+
+message BackupChapter {
+  optional string url = 1;
+  optional string name = 2;
+  optional bool read = 4;
+  optional int64 lastPageRead = 6;
+  optional float chapterNumber = 9;
+}
+
+message BackupHistory {
+  optional string url = 1;
+  optional int64 lastRead = 2;
+  optional int64 readDuration = 3;
+}
+
+message BackupSource {
+  optional string name = 1;
+  optional int64 sourceId = 2;
+}
